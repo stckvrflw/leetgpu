@@ -137,6 +137,9 @@ extern "C" void solve(float const *__restrict__ input, float *__restrict__ outpu
     std::cout << "kernel duration: " << duration.count() << "ms\n";
 
     cudaMemcpy2D(output, sizeof(float) * rows, dev_output, pitch_output, rows * sizeof(float), cols, cudaMemcpyDeviceToHost);
+
+    cudaFree(dev_output);
+    cudaFree(dev_input);
 }
 
 void cublas_transpose(float *out, float *in, int m, int n, int k)
