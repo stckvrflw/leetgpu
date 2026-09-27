@@ -92,7 +92,7 @@ int main()
             std::exit(1);
         }
     }
-    std::cout << "matrix_copy verified.\n";
+    std::cout << "swiglu verified.\n";
 
     cudaFree(gpu_output);
     cudaFree(gpu_arr);

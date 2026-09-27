@@ -10,7 +10,7 @@ MIT License
 
 #include <cuda_runtime.h>
 
-__global__ void silu_kernel(const float* input, float* output, int N) 
+__global__ void swiglu_kernel(const float* input, float* output, int N) 
 {
     std::size_t t_glob_id = blockDim.x * blockIdx.x + threadIdx.x;
 
@@ -28,7 +28,7 @@ extern "C" void solve(const float* input, float* output, int N) {
     int threadsPerBlock = 256;
     int blocksPerGrid = (N + threadsPerBlock - 1) / threadsPerBlock;
 
-    silu_kernel<<<blocksPerGrid, threadsPerBlock>>>(input, output, N);
+    swiglu_kernel<<<blocksPerGrid, threadsPerBlock>>>(input, output, N);
     cudaDeviceSynchronize();
 }
 
@@ -81,7 +81,7 @@ int main()
             std::exit(1);
         }
     }
-    std::cout << "matrix_copy verified.\n";
+    std::cout << "siglu verified.\n";
 
     cudaFree(gpu_output);
     cudaFree(gpu_arr);
