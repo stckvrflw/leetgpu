@@ -38,7 +38,7 @@ __global__ void rgb_to_grayscale_kernel(float const *__restrict__ input, float *
         int left = N - t_glob_out;
 
         #pragma unroll
-        for(int i = 0; i < 4; ++i)
+        for(int i = 0; i < 3; ++i)
         {
             if(i < left)
             {
@@ -49,7 +49,7 @@ __global__ void rgb_to_grayscale_kernel(float const *__restrict__ input, float *
         }
 
         #pragma unroll
-        for(int i = 0; i < 4; ++i)
+        for(int i = 0; i < 3; ++i)
         {
             if(i < left)
             {
