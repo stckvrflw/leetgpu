@@ -1,7 +1,7 @@
 # leetgpu
 Personal leetgpu solutions.
 
-Total compeleted challenges:  
+Total completed challenges:  
 Easy: 18  
-Medium: 5  
+Medium: 7  
 Hard: 1  
